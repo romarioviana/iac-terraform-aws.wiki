@@ -133,13 +133,6 @@ Initializing provider plugins...
 
 Terraform has been successfully initialized!
 
-You may now begin working with Terraform. Try running "terraform plan" to see
-any changes that are required for your infrastructure. All Terraform commands
-should now work.
-
-If you ever set or change modules or backend configuration for Terraform,
-rerun this command to reinitialize your working directory. If you forget, other
-commands will detect it and remind you to do so if necessary.
 ```
 
 O Terraform baixa o provedor ```aws``` e o instala em um subdiretório oculto do seu diretório de trabalho atual, denominado ```.terraform```. O comando ```terraform init``` imprime qual versão do provedor foi instalada. O Terraform também cria um arquivo de bloqueio chamado ```.terraform.lock.hcl``` que especifica as versões exatas do provedor usadas, para que você possa controlar quando deseja atualizar os provedores usados para seu projeto.
@@ -226,7 +219,7 @@ Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 
 Agora você criou uma infraestrutura usando o Terraform! Visite o console do EC2 e encontre sua nova instância do EC2.
 
-> Na próxima sessão iremos acessar a instância criada no EC2 pelo SSH.
+> Nas próximas sessões iremos acessar a instância criada no EC2 pelo SSH.
 
 Referência: 
 * [Documentação Terraform]
@@ -234,10 +227,25 @@ Referência:
 * [Documentação Terraform criando infrastrutura AWS]
 
 
+# Configurando Grupo Segurança EC2 AWS
+
+### Acertando as configurações do grupo de segurança.
+ 
+Em fase de desenvolvimento da aplicação, é interessante deixarmos todas as portas abertas, assim temos acesso a todas as partes da máquina e também permitimos que requisições de qualquer lugar possam ser respondidas pela máquina, então vamos configurar o grupo de segurança para que a máquina possa responder a todas as requisições. Esse passo é necessário para podemos acessar a nossa instância criada na EC2 via ```SSH```.
+
+Vamos começar indo para o painel da EC2 para acessar as configurações do grupo de segurança. Nós podemos acessar essas configurações através da seção ```Recursos``` e em seguida ```Grupos de segurança```, ou através do menu lateral na seção ```Rede e segurança``` e em seguida ```Security groups```.
+
+Vamos selecionar o único item da lista. Ele tem um campo chamado ```Nome do grupo de segurança``` e esse campo deve ter o valor ```default```. Na parte inferior da tela aparecerá uma aba com as configurações do grupo de segurança, nesta aba temos informações de ```Regras de entrada``` e ```Regras de saída```, que são as configurações de conexão das máquinas que estão nesse grupo.
+
+Vamos em ```Regras de entrada``` e em seguida em ```Edit inbound rules``` (Editar regras de entrada). Na nova janela, podemos criar novas regras clicando em ```Adicionar regra```. Lembrando que cada regra só contempla 1 endereço, então não podemos colocar todos em uma única regra. Assim que criarmos uma nova regra temos que selecionar o ```Tipo```, que no nosso caso é ```Todo o tráfego``` e a ```Origem``` que é ```anywhere-IPv4```, vamos fazer o mesmo processo de criar uma nova regra para o ```anywhere-IPv6```.
+
+Agora podemos seguir o mesmo caminho para as ```Regras de saída```. As diferenças são que ao invés de ```Edit inbound rules``` será ```Edit outbound rules``` e no lugar de ```Origem``` teremos ```Destino```.
+
+
 # Configurando acesso SSH a máquina AWS
 
 ### Criando par de chaves no console AWS
-Acesse a console EC2 da AWS, no menu ```Rede e segurança```, acesse a opção ```Pares de chaves``` aqui na opção ```Criar par de chaves```. No campo ```nome do par de chaves``` coloca ```iac-aws-key```, no campo  ```Formato``` seleciona a opão ```pem```.
+Acesse a console EC2 da AWS, no menu ```Rede e segurança```, acesse a opção ```Pares de chaves``` aqui na opção ```Criar par de chaves```. No campo ```nome do par de chaves``` coloca ```iac-aws-key```, no campo  ```Formato``` seleciona a opção ```pem```.
 
 Colocar esse arquivo junto dos outros arquivos da configuração do terraform no diretório ```iac-terraform-aws```.
 Execute esse comando para garantir que sua chave não fique visível publicamente.
@@ -318,21 +326,6 @@ resource "aws_instance" "app_server" {
     ubuntu@ip-172-31-25-43:~$
   ```
 
-# Configurando Grupo Segurança EC2 AWS
-
-### Acertando as configurações do grupo de segurança.
- 
-Em fase de desenvolvimento da aplicação, é interessante deixarmos todas as portas abertas, assim temos acesso a todas as partes da máquina e também permitimos que requisições de qualquer lugar possam ser respondidas pela máquina, então vamos configurar o grupo de segurança para que a máquina possa responder a todas as requisições.
-
-Vamos começar indo para o painel da EC2 para acessar as configurações do grupo de segurança. Nós podemos acessar essas configurações através da seção ```Recursos``` e em seguida ```Grupos de segurança```, ou através do menu lateral na seção ```Rede e segurança``` e em seguida ```Security groups```.
-
-Vamos selecionar o único item da lista. Ele tem um campo chamado ```Nome do grupo de segurança``` e esse campo deve ter o valor ```default```. Na parte inferior da tela aparecerá uma aba com as configurações do grupo de segurança, nesta aba temos informações de ```Regras de entrada``` e ```Regras de saída```, que são as configurações de conexão das máquinas que estão nesse grupo.
-
-Vamos em ```Regras de entrada``` e em seguida em ```Edit inbound rules``` (Editar regras de entrada). Na nova janela, podemos criar novas regras clicando em ```Adicionar regra```. Lembrando que cada regra só contempla 1 endereço, então não podemos colocar todos em uma única regra. Assim que criarmos uma nova regra temos que selecionar o ```Tipo```, que no nosso caso é ```Todo o tráfego``` e a ```Origem``` que é ```anywhere-IPv4```, vamos fazer o mesmo processo de criar uma nova regra para o ```anywhere-IPv6```.
-
-Agora podemos seguir o mesmo caminho para as ```Regras de saída```. As diferenças são que ao invés de ```Edit inbound rules``` será ```Edit outbound rules``` e no lugar de ```Origem``` teremos ```Destino```.
-
-
 # Provisionando a Infraestrutura com o Ansible
 
 ### Provisionando a Infraestrutura
@@ -359,17 +352,19 @@ No ``hosts.yml``, é onde mapeamos os hosts, esse mapeamento é feito por catego
 
 Essa categoria é referenciada no arquivo ``playbook.yml``, como veremos mais à frente.
 
-Abra ``playbook.yml`` em seu editor de texto e veja o seu código
+Abra ``host.yml`` em seu editor de texto e altere o IP do grupo ``terraform_ansible`` para o IP de publico da sua instância que foi criada na EC2.
+
+Agora abra ``playbook.yml`` em seu editor de texto e veja o seu código
 
 ```sh
 - hosts: terraform_ansible
   tasks:
-  - name: criando arquivo index
+  - name: Criando arquivo index
     copy:
       dest: /home/ubuntu/index.html
       content: <h1>Hello wold!</h1></br></br><h2>Feito com ansible!!!</h2></br></br><h2>Muito legal!!!</h2>
 
-  - name: criando servidor http
+  - name: Criando servidor http
     shell:  "nohup busybox httpd -f -p 8080 &"
 
   - name: Instalando Python3 e virtualenv
@@ -398,7 +393,7 @@ Abra ``playbook.yml`` em seu editor de texto e veja o seu código
     shell: '. /home/ubuntu/tcc/venv/bin/activate; django-admin startproject setup /home/ubuntu/tcc/'
     ignore_errors: yes
 
-  - name: Alterando o host do settings
+  - name: Alterando o host do settings do DJango
     # Para alterar uma linha em um arquivo
     lineinfile:
       path: /home/ubuntu/tcc/setup/settings.py
@@ -431,7 +426,7 @@ Esta é uma configuração completa para fazer o provisionamento da instância c
 * Alterando o host do settings do Djanjo: Essa tarefa altera o ``host`` para permite o acesso ao Django de qualquer IP, pois por padrão o Django vem com esse bloqueio. 
 
 
-### Aplicando a configuração na maquina da EC2
+### Aplicando a configuração de provisionamento do Ansible na maquina da EC2
 
 Parâmetros do comando ansible-playbook: 
 * Qual o playbook que vamos executar, no nosso caso é o ``playbook.yml``. 
@@ -480,7 +475,7 @@ PLAY RECAP *********************************************************************
  
 ### Conferindo o provisionamento na maquina da EC2 
 
-Vamos conferir as instalações na máquina. Para isso, acesse a máquina via SSH (veja instruções aqui), e execute o comando  ``ls``, nós temos a pasta TCC e o arquivo index.html, já é um bom sinal.
+Vamos conferir as instalações na máquina. Para isso, acesse a máquina via SSH (veja instruções na sessão [Configurando Acesso SSH a Máquina AWS]), e execute o comando  ``ls``, nós temos a pasta TCC e o arquivo index.html, já é um bom sinal.
 ```sh
    ~$ ls
    index.html  tcc
@@ -540,7 +535,7 @@ Agora acesso o endereço http://IP_PUBLICO_MAQUINA_AWS:8000/ para ver a tela de 
 
  
 ### Considerações 
-Durante a inicialização do projeto, feito através do comando django-admin startproject setup /home/ubuntu/tcc/ podemos encontrar um erro, e esse erro é sobre substituir arquivos já existentes. No caso do Django, a substituição não é realizada para se manter a segurança e certificar que os dados do projeto atual não serão perdidos. Contudo, isso impede o nosso playbook de continuar a sua execução.
+Durante a inicialização do projeto, feito através do comando django-admin startproject setup /home/ubuntu/tcc/ podemos encontrar um erro, e esse erro é sobre substituir arquivos já existentes. No caso do Django, a substituição não é realizada para se manter a segurança e certificar que os dados do projeto atual não serão perdidos. Isso impede o nosso playbook de continuar a sua execução.
 
 Para podermos continuar a execução nesse caso, podemos usar um outro parâmetro, o ignore_errors: yes. Esse parâmetro vai fazer com que o playbook continue independente do comando ter retornado OK, changed ou fail.
 
