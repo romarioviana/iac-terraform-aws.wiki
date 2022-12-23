@@ -50,7 +50,7 @@ resource "aws_instance" "app_server" {
    
   De posso do IP publico, vamos fazer o acesso SSH a instância da máquina que criamos na EC2.
   ```sh
-     ssh -i "isc-chave-nuvem.pem" ubunto@ec2-54-185-5-145.us-west-2.compute.amazonaws.com
+     ssh -i "isc-chave-nuvem.pem" ubuntu@ec2-54-185-5-145.us-west-2.compute.amazonaws.com
   ```
   
   Agora estamos dentro da máquina criada na EC2 pelo Terraform. Veja: 
