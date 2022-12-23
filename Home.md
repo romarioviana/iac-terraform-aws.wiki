@@ -1,14 +1,14 @@
  # Tabela de Conteúdo
-1. [Lab IaC Infrastructure as Code](#Lab-IaC-Infrastructure-as-Code)
-2. [Construir a Infraestrutura com Terraform](#Construir-a-Infraestrutura-com-Terraform)
+1. [Lab Infrastructure as Code - IaC](#Lab-Infrastructure-as-Code---IaC)
+2. [Construindo a Infraestrutura com Terraform](#Construindo-a-Infraestrutura-com-Terraform)
 3. [Configurando Acesso SSH a Máquina AWS](#Configurando-acesso-SSH-a-máquina-AWS)
 4. [Configurando Grupo Segurança EC2 AWS](#Configurando-Grupo-Segurança-EC2-AWS)
 4. [Provisionando a Infraestrutura com o Ansible](#Provisionando-a-Infraestrutura-com-o-Ansible)
 
 
-# Lab IaC Infrastructure as Code
+# Lab Infrastructure as Code - IaC
 
-Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entender como automatizar a instalação de uma máquina, instalando as dependências necessárias através de ferramentas de provisionamento.  Iremos utiliza as as ferramentas Terraform, Ansible e AWS CLI.
+Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entender como automatizar a instalação de uma máquina, instalando as dependências necessárias através de ferramentas de provisionamento. E para isso iremos utiliza as ferramentas Terraform, Ansible e AWS CLI.
 
 ## O que faremos nesse Lab:
 
@@ -22,7 +22,7 @@ Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entend
 
 ## O que é  Infrastructure as Code - IaC?
 
-A infraestrutura como código (IaC) , é um jeito que temos de escrever e executar código para nós podermos definir, implantar, atualizar e gerenciar a infraestrutura sem ter que clicar em uma página para executar comandos ou executar comandos no terminal via Bash. 
+A infraestrutura como código (IaC), é um jeito que temos de escrever e executar código para nós podermos definir, implantar, atualizar e gerenciar a infraestrutura sem ter que clicar em uma página para executar comandos ou executar comandos no terminal via Bash. 
 
 Uma característica muito importante do IaC é que você pode gerenciar servidores, banco de dados, redes, arquivos de log, configurações de aplicativos, documentação, testes automatizados, entre outras coisas, através de código.
 
@@ -33,24 +33,24 @@ Benefícios do IaC:
 * Rapidez para executar as etapas do processo, porque é feita por um computador;
 * Processo mais seguro, pois como é automatizado, ele é mais consistente.
 * Podemos guardar o nosso código de IaC no controle de versão, podendo voltar o código para a versão anterior de forma simples caso tenha algum problema.
-* Velocidade e segurança, pois como está tudo definido em um arquivo, facilitando a manutenção. 
+* Velocidade e segurança, pois toda a configuração fica definido em um ou dois arquivos para facilitando a manutenção. 
 * Reuso de código, pois podemos copiar blocos de código e reutiliza-los para fazer outras partes da nossa infraestrutura, deixando todo o processo mais ágio.
 
 
-# Construir a Infraestrutura com Terraform
+# Construindo a Infraestrutura com Terraform
 
 ## Terraform 
-É uma ferramenta que permite criarmos, alterarmos e melhorarmos a infraestrutura de forma rápida e previsível.
+É uma ferramenta que permite criar, alterar e melhorar a infraestrutura de forma rápida e previsível.
 
 ### Como o Terraform funciona? 
 Primeiramente criamos um script de configuração com a linguagem (HCL - HashiCorp Configuration Language) específica do Terraform. Esse script é interpretado pelo Terraform que irá fazer todo o serviço especificado do script, por exemplo criar um servidor Linux em vários provedores de cloud (AWS,  Azure, Google Cloud, entre outros). Então dessa forma, com o mesmo código conseguimos subir um servidor em vários provedores, e isso é possível por que o Terraform quem é responsável por fazer digamos assim, a tradução do nosso script para vários provedores de Cloud.
 
 
 ## Pré-requisitos
-* Instalar o [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli);
-* Instalar o [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html);
-* Conta na [AWS](https://aws.amazon.com/free) e credenciais associadas para permitem criar recursos;
-* O arquivo [README.md](http://readme.md/) contém todas as instruções para atender os pré-requisitos.
+* Instalar o Terraform;
+* Instalar o AWS CLI;
+* Conta na AWS e credenciais associadas para permitem criar recursos;
+* O arquivo [README](../../#readme)  contém todas as instruções para atender os pré-requisitos.
 
 **_Para usar suas credenciais do IAM para autenticar o provedor Terraform AWS, defina a variável de ambiente AWS_ACCESS_KEY_ID. OBS.: Colocar essas informações no README._**
 
