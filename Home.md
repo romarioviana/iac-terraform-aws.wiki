@@ -542,8 +542,8 @@ Para podermos continuar a execução nesse caso, podemos usar um outro parâmetr
 Contudo, tome cuidado, pois diferentes bibliotecas ou programas podem ter características diferentes, substituindo o projeto atual, ou ignorando erros sérios que podem comprometer a integridade do projeto como um todo.
 Então, o ato de ignorar erros pode, e deve, ser usado em algumas situações, mas sempre com muito cuidado!
 
-> ATENÇÃO
->> Um Playbook deve ser idempotente, portanto se um Playbook for executado uma vez para colocar os hosts no estado correto, deve ser seguro executá-lo uma segunda vez e não deverá fazer mais alterações nos hosts.
+ > ATENÇÃO                                                                                                                               
+ > Um Playbook deve ser idempotente, portanto se um Playbook for executado uma vez para colocar os hosts no estado correto, deve ser seguro executá-lo uma segunda vez e não deverá fazer mais alterações nos hosts.
 
 
 ### Resumo do Lab
