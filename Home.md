@@ -6,10 +6,6 @@
 4. [Provisionando a Infraestrutura com o Ansible](#Provisionando-a-Infraestrutura-com-o-Ansible)
 
 
-# Topic Title
-## Topic Subtitle 1
---------------------------------------------------
-
 # Lab IaC Infrastructure as Code
 
 Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entender como automatizar a instalação de uma máquina, instalando as dependências necessárias através de ferramentas de provisionamento.  Iremos utiliza as as ferramentas Terraform, Ansible e AWS CLI.
