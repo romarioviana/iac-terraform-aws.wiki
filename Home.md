@@ -262,7 +262,7 @@ Colocar a tag ```key_name``` em qualquer lugar dentro desse bloco de recurso, e 
 ```sh
   key_name = iac-aws-key
 ``` 
-Agora salve arquivo, e vamos rodar o terraform com o comando ```terraform apply```
+Agora salve arquivo, é necessário fazer essa alteração antes de executar o comando ```terraform apply``` do Terraform. Isso é necessário para podermos acessar a máquina via ```SSH```.
 
 ### Acessando a máquina criada na AWS pelo SSH
 
