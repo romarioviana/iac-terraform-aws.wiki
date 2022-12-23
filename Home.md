@@ -1,7 +1,7 @@
  # Tabela de Conteúdo
 1. [Lab Infrastructure as Code - IaC](#Lab-Infrastructure-as-Code---IaC)
 2. [Construindo a Infraestrutura com Terraform](#Construindo-a-Infraestrutura-com-Terraform)
-3. [Configurando Acesso SSH a Máquina AWS](#Configurando-acesso-SSH-a-máquina-AWS)
+3. [Configurando Acesso SSH a Máquina AWS]
 4. [Configurando Grupo Segurança EC2 AWS](#Configurando-Grupo-Segurança-EC2-AWS)
 4. [Provisionando a Infraestrutura com o Ansible](#Provisionando-a-Infraestrutura-com-o-Ansible)
 
@@ -99,6 +99,8 @@ Cada configuração do ```Terraform``` deve estar em seu próprio diretório de 
     }
   }
 ```
+> ATENÇÂO                                                                                                                                
+> O atributo ```key_name = "isc-chave-nuvem"``` do arquivo main.tf é necessário para quando formos acessar a maquina que será criada na EC2 via ```SSH```, as instruções de como gerar e configura esse chave está na sessão [Configurando Acesso SSH a Máquina AWS].
 
 Esta é uma configuração completa para fazer o deploy com o ```Terraform```, muito simples. As seções a seguir explica cada bloco dessa configuração com mais detalhes.
 
@@ -555,6 +557,7 @@ Então, o ato de ignorar erros pode, e deve, ser usado em algumas situações, m
 
 :rocket::rocket::rocket:
 
+[Configurando Acesso SSH a Máquina AWS]:(#Configurando-acesso-SSH-a-máquina-AWS)
 
 [README]:(../../#readme)
 [Documentação Terraform]:(http://terraform.io/)
