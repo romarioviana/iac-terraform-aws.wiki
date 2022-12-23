@@ -10,7 +10,7 @@
 
 Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entender como automatizar a instalação de uma máquina, instalando as dependências necessárias através de ferramentas de provisionamento. E para isso iremos utiliza as ferramentas Terraform, Ansible e AWS CLI.
 
-## O que faremos nesse Lab:
+### O que faremos nesse Lab:
 
 * Instalação e configuração das ferramentas **Terraform, Ansible e AWS CLI**;
 * Criação dos arquivos necessários para o Terroform;
@@ -20,7 +20,7 @@ Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entend
 * Fazer o provisionamento com o Ansible, instalando dependências e bibliotecas, modificando arquivos e executando comandos.
 
 
-## O que é  Infrastructure as Code - IaC?
+### O que é  Infrastructure as Code - IaC?
 
 A infraestrutura como código (IaC), é um jeito que temos de escrever e executar código para nós podermos definir, implantar, atualizar e gerenciar a infraestrutura sem ter que clicar em uma página para executar comandos ou executar comandos no terminal via Bash. 
 
@@ -39,29 +39,29 @@ Benefícios do IaC:
 
 # Construindo a Infraestrutura com Terraform
 
-## Terraform 
+### Terraform 
 É uma ferramenta que permite criar, alterar e melhorar a infraestrutura de forma rápida e previsível.
 
 ### Como o Terraform funciona? 
 Primeiramente criamos um script de configuração com a linguagem (HCL - HashiCorp Configuration Language) específica do Terraform. Esse script é interpretado pelo Terraform que irá fazer todo o serviço especificado do script, por exemplo criar um servidor Linux em vários provedores de cloud (AWS,  Azure, Google Cloud, entre outros). Então dessa forma, com o mesmo código conseguimos subir um servidor em vários provedores, e isso é possível por que o Terraform quem é responsável por fazer digamos assim, a tradução do nosso script para vários provedores de Cloud.
 
 
-## Pré-requisitos
+### Pré-requisitos
 * Instalar o Terraform;
 * Instalar o AWS CLI;
 * Conta na AWS e credenciais associadas para permitem criar recursos;
-* O arquivo [README](../../#readme)  contém todas as instruções para atender os pré-requisitos.
+* O arquivo [README] contém todas as instruções para atender os pré-requisitos.
 
 **_Para usar suas credenciais do IAM para autenticar o provedor Terraform AWS, defina a variável de ambiente AWS_ACCESS_KEY_ID. OBS.: Colocar essas informações no README._**
 
 
-## Explicando as configurações Infraestrutura
+### Explicando as configurações Infraestrutura
 
-A configuração do ```Terraform``` é feita por um conjunto de arquivos, onde o arquivo principal é o ```main.tf```, é nele que fica o nosso código com as instruções para o ```Terraform```. No nosso caso, a configuração para definir uma única instância do AWS EC2.
+A configuração do ```Terraform``` é feita por um conjunto de arquivos, onde o arquivo principal é o ```main.tf```, é nele que fica o nosso código com as instruções para o ```Terraform```. No nosso caso, a configuração para criar uma única instância de uma máquina do o SO Ubuntu do AWS EC2.
 
-Cada configuração do ```Terraform``` deve estar em seu próprio diretório de trabalho. As configurações do nosso Lab estão no repositóro do GitHup.
+Cada configuração do ```Terraform``` deve estar em seu próprio diretório de trabalho. As configurações do nosso Lab estão no repositório do GitHup. Veja as instrução no [README].
 
-### Entrar na home do usuário e fazer o clone do projeto
+### Entrar na home do usuário e fazer o clone do projeto 
 ```sh
   $ cd ~
   $ git clone https://github.com/romarioviana/iac-terraform-aws.git
@@ -114,7 +114,7 @@ Esta é uma configuração completa para fazer o deploy com o ```Terraform```, m
   * O ```resource``` contêm argumentos que você usa para configurar o recurso. Os argumentos podem incluir coisas como tamanhos de máquinas, nomes de imagens de disco ou IDs de VPC. A referência de nossos provedores lista os argumentos obrigatórios e opcionais para cada recurso. Para sua instância do EC2, a configuração de exemplo define o ID da AMI para uma imagem do Ubuntu e o tipo de instância para ```t2.micro```, que se qualifica para o nível gratuito da AWS. Ele também define uma tag para dar um nome à instância.
 
 
-## Inicializar o diretório
+### Inicializar o diretório
 
 Ao criar uma nova configuração ou verificar uma configuração existente no controle de versão, você precisa inicializar o diretório com ```terraform init```. Antes de dar o comando, certifique que esteja no diretório ```iac-terraform-aws``` onde contém o arquivo ```main.tf``` .
 
@@ -144,7 +144,7 @@ commands will detect it and remind you to do so if necessary.
 
 O Terraform baixa o provedor ```aws``` e o instala em um subdiretório oculto do seu diretório de trabalho atual, denominado ```.terraform```. O comando ```terraform init``` imprime qual versão do provedor foi instalada. O Terraform também cria um arquivo de bloqueio chamado ```.terraform.lock.hcl``` que especifica as versões exatas do provedor usadas, para que você possa controlar quando deseja atualizar os provedores usados para seu projeto.
 
-## Plano de execução
+### Plano de execução
 
 O comando ```terraform plan``` imprime o plano de execução que descreve as ações que o Terraform executará para alterar sua infraestrutura conforme à configuração.
 No plano podemos verificar as mudanças que serão feitas, ele retornará uma lista com as configurações da instância e um resumo, onde podemos ver a quantidade de máquinas a serem criadas, modificadas ou destruídas.
@@ -177,9 +177,9 @@ Terraform will perform the following actions:
 Plan: 1 to add, 0 to change, 0 to destroy.
 ```
 
-## Criando a infraestrutura 
+### Criando a infraestrutura 
 
-Agora vamos aplicar a configuração com o comando ```terraform apply```. O Terraform imprimirá uma saída semelhante à mostrada abaixo. Nós truncamos parte da saída para economizar espaço.
+Agora vamos aplicar a configuração para criar a instância no EC2 com o comando ```terraform apply```. O Terraform imprimirá uma saída semelhante à mostrada abaixo. Nós truncamos parte da saída para economizar espaço.
 
 ```sh
 
@@ -226,18 +226,17 @@ Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 
 Agora você criou uma infraestrutura usando o Terraform! Visite o console do EC2 e encontre sua nova instância do EC2.
 
-OBS.: Toda a configuração do Terraform para subir/acessar a conta na ```AWS```, nós já fizemos essa atividade preparando ambiente descrita no ```README.md```.
+> Na próxima sessão iremos acessar a instância criada no EC2 pelo SSH.
 
 Referência: 
-
-* [Documentação Terraform](http://terraform.io/)
-* [Documentação Terraform para AWS](https://developer.hashicorp.com/terraform/tutorials/aws-get-started).
-* [Documentação Terraform criando infrastrutura AWS](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build)
+* [Documentação Terraform]
+* [Documentação Terraform para AWS]
+* [Documentação Terraform criando infrastrutura AWS]
 
 
 # Configurando acesso SSH a máquina AWS
 
-## Criando par de chaves no console AWS
+### Criando par de chaves no console AWS
 Acesse a console EC2 da AWS, no menu ```Rede e segurança```, acesse a opção ```Pares de chaves``` aqui na opção ```Criar par de chaves```. No campo ```nome do par de chaves``` coloca ```iac-aws-key```, no campo  ```Formato``` seleciona a opão ```pem```.
 
 Colocar esse arquivo junto dos outros arquivos da configuração do terraform no diretório ```iac-terraform-aws```.
@@ -321,7 +320,7 @@ resource "aws_instance" "app_server" {
 
 # Configurando Grupo Segurança EC2 AWS
 
-## Acertando as configurações do grupo de segurança.
+### Acertando as configurações do grupo de segurança.
  
 Em fase de desenvolvimento da aplicação, é interessante deixarmos todas as portas abertas, assim temos acesso a todas as partes da máquina e também permitimos que requisições de qualquer lugar possam ser respondidas pela máquina, então vamos configurar o grupo de segurança para que a máquina possa responder a todas as requisições.
 
@@ -336,19 +335,19 @@ Agora podemos seguir o mesmo caminho para as ```Regras de saída```. As diferen�
 
 # Provisionando a Infraestrutura com o Ansible
 
-## Provisionando a Infraestrutura
+### Provisionando a Infraestrutura
 
 Podemos utilizar o Terraform para provisionar a infraestrutura, mas nesse caso não é muito legal utiliza-lo por que dependendo da mudança ele irá destruir a instância no EC2 e criar uma nova. E ficar destruindo e subindo máquina o tempo inteiro leva um tempo.
 A solução é utilizar o Ansible, que nos permite automatizar a instalação e atualização de aplicativos dentro dos nossos servidores, e também gerenciar algumas configurações, além de ferramentas de entrega continua.
 
-## Pré-requisitos
+### Pré-requisitos
 * Instalar o Ansible;
 * Instalar o Python;
 * Conta na AWS;
 * O arquivo [README.md](http://readme.md/) contém todas as instruções para essas instalações.
 
 
-## Explicando as configurações Infraestrutura
+### Explicando as configurações Infraestrutura
 
 Primeiro certifique de estar no diretório ``iac-terraform-aws`` do projeto baixado anteriormente.
 
@@ -413,7 +412,7 @@ Abra ``playbook.yml`` em seu editor de texto e veja o seu código
 
 Esta é uma configuração completa para fazer o provisionamento da instância criada na EC2 com o Ansible, muito simples. As seções a seguir explica cada bloco dessa configuração com mais detalhes.
 
-## Detalhes das configurações do Playbook
+### Detalhes das configurações do Playbook
 
 ### Noções básicas do Playbook:
 * ``hosts``: são os hosts gerenciados para executar as tasks. Que no nosso caso é a categoria ``terraform_ansible``criada no arquivo ``hosts.yml``. Ou seja, em qual máquina que nós vamos trabalhar.
@@ -432,7 +431,7 @@ Esta é uma configuração completa para fazer o provisionamento da instância c
 * Alterando o host do settings do Djanjo: Essa tarefa altera o ``host`` para permite o acesso ao Django de qualquer IP, pois por padrão o Django vem com esse bloqueio. 
 
 
-## Aplicando a configuração na maquina da EC2
+### Aplicando a configuração na maquina da EC2
 
 Parâmetros do comando ansible-playbook: 
 * Qual o playbook que vamos executar, no nosso caso é o ``playbook.yml``. 
@@ -479,7 +478,7 @@ PLAY RECAP *********************************************************************
 
 ```
  
-## Conferindo o provisionamento na maquina da EC2 
+### Conferindo o provisionamento na maquina da EC2 
 
 Vamos conferir as instalações na máquina. Para isso, acesse a máquina via SSH (veja instruções aqui), e execute o comando  ``ls``, nós temos a pasta TCC e o arquivo index.html, já é um bom sinal.
 ```sh
@@ -539,7 +538,7 @@ Quit the server with CONTROL-C.
 
 Agora acesso o endereço http://IP_PUBLICO_MAQUINA_AWS:8000/ para ver a tela de boas vinda do DJango!
 
-
+ 
 ### Considerações 
 Durante a inicialização do projeto, feito através do comando django-admin startproject setup /home/ubuntu/tcc/ podemos encontrar um erro, e esse erro é sobre substituir arquivos já existentes. No caso do Django, a substituição não é realizada para se manter a segurança e certificar que os dados do projeto atual não serão perdidos. Contudo, isso impede o nosso playbook de continuar a sua execução.
 
@@ -548,7 +547,8 @@ Para podermos continuar a execução nesse caso, podemos usar um outro parâmetr
 Contudo, tome cuidado, pois diferentes bibliotecas ou programas podem ter características diferentes, substituindo o projeto atual, ou ignorando erros sérios que podem comprometer a integridade do projeto como um todo.
 Então, o ato de ignorar erros pode, e deve, ser usado em algumas situações, mas sempre com muito cuidado!
 
-> Um Playbook deve ser idempotente, portanto se um Playbook for executado uma vez para colocar os hosts no estado correto, deve ser seguro executá-lo uma segunda vez e não deverá fazer mais alterações nos hosts.
+> ATENÇÃO
+>> Um Playbook deve ser idempotente, portanto se um Playbook for executado uma vez para colocar os hosts no estado correto, deve ser seguro executá-lo uma segunda vez e não deverá fazer mais alterações nos hosts.
 
 
 ### Resumo do Lab
@@ -559,3 +559,9 @@ Então, o ato de ignorar erros pode, e deve, ser usado em algumas situações, m
 
 
 :rocket::rocket::rocket:
+
+
+[README]:(../../#readme)
+[Documentação Terraform]:(http://terraform.io/)
+[Documentação Terraform para AWS]:(https://developer.hashicorp.com/terraform/tutorials/aws-get-started).
+[Documentação Terraform criando infrastrutura AWS]:(https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build)
