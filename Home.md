@@ -253,7 +253,10 @@ Agora podemos seguir o mesmo caminho para as ```Regras de saída```. As diferen�
 # Configurando acesso SSH a máquina AWS
 
 ### Criando par de chaves no console AWS
-Acesse a console EC2 da AWS, no menu ```Rede e segurança```, acesse a opção ```Pares de chaves``` aqui na opção ```Criar par de chaves```. No campo ```nome do par de chaves``` coloca ```iac-aws-key```, no campo  ```Formato``` seleciona a opção ```pem```.
+
+Acesse a console EC2 da AWS, e selecione a região ```Oeste dos EUA (OREGON) us-west-2``` no menu superior ao lado do nome do usuário logado na EC2. Isso é necessário por que iremos criar a nossa instância na região us-west-2 e a chave tem que ser criada na mesma região.
+
+Agora no menu ```Rede e segurança```, acesse a opção ```Pares de chaves``` aqui na opção ```Criar par de chaves```. No campo ```nome do par de chaves``` coloca ```iac-aws-key```, no campo  ```Formato``` seleciona a opção ```pem```.
 
 Colocar esse arquivo junto dos outros arquivos da configuração do terraform no diretório ```iac-terraform-aws```.
 Execute esse comando para garantir que sua chave não fique visível publicamente.
