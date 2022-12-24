@@ -541,7 +541,14 @@ Quit the server with CONTROL-C.
 
 Agora acesso o endereço http://IP_PUBLICO_MAQUINA_AWS:8000/ para ver a tela de boas vinda do DJango!
 
- 
+> ATENÇÃO                                                                                                                                   
+> Não esquecer de executar o comando ```terraform destroy``` para destruir a instância criada no nosso Lab para evitar cobranças indesejadas na AWS.
+
+
+> Dicas                                                                                                                                   
+> Executar o comando ```terraform -help ``` para ver todos os comandos do Terraform.
+
+
 ### Considerações 
 Durante a inicialização do projeto, feito através do comando django-admin startproject setup /home/ubuntu/tcc/ podemos encontrar um erro, e esse erro é sobre substituir arquivos já existentes. No caso do Django, a substituição não é realizada para se manter a segurança e certificar que os dados do projeto atual não serão perdidos. Isso impede o nosso playbook de continuar a sua execução.
 
