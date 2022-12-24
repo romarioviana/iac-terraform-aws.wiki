@@ -590,7 +590,7 @@ Referências:
 :rocket::rocket::rocket:
 
 
-[README]: ../../#readme
+[README]: ../#readme
 [Documentação Terraform]: http://terraform.io/
 [Documentação Terraform para AWS]: https://developer.hashicorp.com/terraform/tutorials/aws-get-started
 [Documentação Terraform criando infrastrutura AWS]: https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build
