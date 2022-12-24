@@ -266,7 +266,7 @@ Agora salve arquivo, é necessário fazer essa alteração antes de executar o c
 
 ### Acessando a máquina criada na AWS pelo SSH
 
-O primeiro passo é obter o IP público da maquina criada na AWS. Para isso podemos acessar a instância criada no EC2 ou usar o comando ```terraform show ``` para retorna o state com informações da máquina criada, que no nosso caso a que precisamos é o public_dns ou public_ip para fazermos o acesso a máquina via ```SSH```.
+O primeiro certifique de ter executado as instruções da sessão [Configurando Grupo Segurança EC2 AWS], o próximo passo é obter o IP público da maquina criada na AWS. Para isso podemos acessar a instância criada no EC2 ou usar o comando ```terraform show ``` para retorna o state com informações da máquina criada, que no nosso caso a que precisamos é o public_dns ou public_ip para fazermos o acesso a máquina via ```SSH```.
 
 ```sh
 romario@ubutun-server:~/labs/iac-terraform-aws$ terraform show
