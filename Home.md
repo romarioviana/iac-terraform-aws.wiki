@@ -1,7 +1,7 @@
  # Tabela de Conteúdo
 1. [Lab Infrastructure as Code - IaC](#Lab-Infrastructure-as-Code---IaC)
 2. [Construindo a Infraestrutura com Terraform](#Construindo-a-Infraestrutura-com-Terraform)
-3. [Configurando Acesso SSH a Máquina AWS]
+3. [Configurando Acesso SSH a Máquina AWS](#Configurando-acesso-SSH-a-máquina-AWS)
 4. [Configurando Grupo Segurança EC2 AWS](#Configurando-Grupo-Segurança-EC2-AWS)
 4. [Provisionando a Infraestrutura com o Ansible](#Provisionando-a-Infraestrutura-com-o-Ansible)
 
@@ -106,7 +106,7 @@ Cada configuração do ```Terraform``` deve estar em seu próprio diretório de 
   }
 ```
 > ATENÇÂO                                                                                                                                
-> O atributo ```key_name = "isc-chave-nuvem"``` do arquivo main.tf é necessário para quando formos acessar a maquina que será criada na EC2 via ```SSH```, as instruções de como gerar e configura esse chave está na sessão [Configurando Acesso SSH a Máquina AWS].
+> O atributo ```key_name = "isc-chave-nuvem"``` do arquivo main.tf é necessário para quando formos acessar a maquina que será criada na EC2 via ```SSH```, as instruções de como gerar e configura esse chave está na sessão [Configurando Acesso SSH a Máquina AWS](#Configurando-acesso-SSH-a-máquina-AWS).
 
 Esta é uma configuração completa para fazer o deploy com o ```Terraform```, muito simples. As seções a seguir explica cada bloco dessa configuração com mais detalhes.
 
@@ -567,17 +567,47 @@ Então, o ato de ignorar erros pode, e deve, ser usado em algumas situações, m
 * Aprendemos e como executar comandos dentro das máquinas durante a sua criação;
 * Também praticamos com o Ansible, onde conhecemos como funciona o playbook, e fizemos o provisionamento na máquina que criamos com o Terraform na EC2, onde instalamos dependência e bibliotecas, além de executar comandos e modificar arquivos. 
 
+---
+
+Referências:
+* [README]
+* [Documentação Terraform]
+* [Documentação Terraform para AWS]
+* [Documentação Terraform criando infrastrutura AWS]
+* [Security credentials EC2 - AWS]
+* [Terraform]
+* [Ansible]
+* [Configurando credenciais para o AWS CLI]
+* [AWS Account]
+* [AWS CLI]
+* [Instalar o Ansible]
+* [Instalar o Python ]
+
 
 :rocket::rocket::rocket:
 
-[Configurando Acesso SSH a Máquina AWS]:#Configurando-acesso-SSH-a-máquina-AWS
-[Lab Infrastructure as Code - IaC](#Lab-Infrastructure-as-Code---IaC)
-[Construindo a Infraestrutura com Terraform](#Construindo-a-Infraestrutura-com-Terraform)
-[Configurando Acesso SSH a Máquina AWS]
-[Configurando Grupo Segurança EC2 AWS](#Configurando-Grupo-Segurança-EC2-AWS)
-[Provisionando a Infraestrutura com o Ansible](#Provisionando-a-Infraestrutura-com-o-Ansible)
 
-[README]:(../../#readme)
-[Documentação Terraform]:(http://terraform.io/)
-[Documentação Terraform para AWS]:(https://developer.hashicorp.com/terraform/tutorials/aws-get-started).
-[Documentação Terraform criando infrastrutura AWS]:(https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build)
+[README]: ../../#readme
+[Documentação Terraform]: http://terraform.io/
+[Documentação Terraform para AWS]: https://developer.hashicorp.com/terraform/tutorials/aws-get-started
+[Documentação Terraform criando infrastrutura AWS]: https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build
+[Security credentials EC2 - AWS]: https://console.aws.amazon.com/iam/home?#/security_credentials
+[Terraform]: https://developer.hashicorp.com/terraform
+[Ansible]: https://www.ansible.com/
+[Configurando credenciais para o AWS CLI]: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+[AWS Account]: https://aws.amazon.com/free
+[AWS CLI]: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
+[Instalar o Ansible]: https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu
+[Instalar o Python ]: https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#control-node-requirements
+
+
+
+
+
+
+
+
+
+
+
+
