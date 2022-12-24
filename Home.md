@@ -99,14 +99,14 @@ Cada configuração do ```Terraform``` deve estar em seu próprio diretório de 
   resource "aws_instance" "app_server" {
     ami           = "ami-0ecc74eca1d66d8a6"
     instance_type = "t2.micro"
-    key_name      = "isc-chave-nuvem"
+    key_name      = "iac-aws-key"
     tags = {
       Name = "InstanciaAwsTerraform"
     }
   }
 ```
 > ATENÇÂO                                                                                                                                
-> O atributo ```key_name = "isc-chave-nuvem"``` do arquivo main.tf é necessário para quando formos acessar a maquina que será criada na EC2 via ```SSH```, as instruções de como gerar e configura esse chave está na sessão [Configurando Acesso SSH a Máquina AWS](#Configurando-acesso-SSH-a-máquina-AWS).
+> O atributo ```key_name = "iac-aws-key"``` do arquivo main.tf é necessário para quando formos acessar a maquina que será criada na EC2 via ```SSH```, as instruções de como gerar e configura esse chave está na sessão [Configurando Acesso SSH a Máquina AWS](#Configurando-acesso-SSH-a-máquina-AWS).
 
 Esta é uma configuração completa para fazer o deploy com o ```Terraform```, muito simples. As seções a seguir explica cada bloco dessa configuração com mais detalhes.
 
@@ -294,7 +294,7 @@ resource "aws_instance" "app_server" {
     instance_type                        = "t2.micro"
     ipv6_address_count                   = 0
     ipv6_addresses                       = []
-    key_name                             = "isc-chave-nuvem"
+    key_name                             = "iac-aws-key"
     monitoring                           = false
     primary_network_interface_id         = "eni-05a8a7d1363b131a0"
     private_dns                          = "ip-172-31-25-43.us-west-2.compute.internal"
@@ -307,7 +307,7 @@ resource "aws_instance" "app_server" {
    
   De posso do IP publico, vamos fazer o acesso SSH a instância da máquina que criamos na EC2.
   ```sh
-     ssh -i "isc-chave-nuvem.pem" ubuntu@ec2-54-185-5-145.us-west-2.compute.amazonaws.com
+     ssh -i "iac-aws-key.pem" ubuntu@ec2-54-185-5-145.us-west-2.compute.amazonaws.com
   ```
   
   Agora estamos dentro da máquina criada na EC2 pelo Terraform. Veja: 
@@ -447,7 +447,7 @@ Parâmetros do comando ansible-playbook:
 
 O comando para executar o nosso playblook.yml é:
 ```sh
-   sudo ansible-playbook playbook.yml -u ubuntu --private-key isc-chave-nuvem.pem -i hosts.yml
+   sudo ansible-playbook playbook.yml -u ubuntu --private-key iac-aws-key.pem -i hosts.yml
 ```
 
 Saída após a execução do comando:
