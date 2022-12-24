@@ -8,16 +8,22 @@
 
 # Lab Infrastructure as Code - IaC
 
-Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entender como automatizar a instalação de uma máquina, instalando as dependências necessárias através de ferramentas de provisionamento. E para isso iremos utiliza as ferramentas Terraform, Ansible e AWS CLI.
+Nesse Lab de **Infraestrutura como código**, iremos replicar ambientes e entender como automatizar a instalação de uma máquina, instalando as dependências necessárias através de ferramentas de provisionamento. E para isso iremos utiliza as tecnologias / ferramentas Terraform, Ansible e AWS CLI, EC2 - AWS e Linux Ubuntu.
 
-### O que faremos nesse Lab:
+O objetivo é criar uma instância de uma máquina no EC2 da AWS com o sistema operacional Ubuntu, configurar as chaves de segurança da EC2 para permitir o acesso a instância no EC2 via SSH, acessar a instância via SSH, montar um servidor Python2 e suas dependências (Virtualenv, Django, Django rest) em um ambiente virtualizado, configura o hosts do Django para permitir o acesso de qualquer IP e por fim, acessar o acessar a página de boas vindas do DJango na internet.
 
-* Instalação e configuração das ferramentas **Terraform, Ansible e AWS CLI**;
+ 
+### O que faremos:
+
+* Instalação e configuração das ferramentas Terraform, Ansible e AWS CLI;
 * Criação dos arquivos necessários para o Terroform;
 * Criação dos arquivos necessários do Ansible;
-* Criar uma infraestrutura utilizando o Terraform e a EC2 da AWS;
+* Criar infraestrutura na EC2 da AWS, utilizado o Terraform para criar a instância do servidor (SO ubuntu) na EC2 - AWS;
+* Configura o servidor para ser acessado via SSH.
 * Executar comandos dentro das máquinas durante a sua criação;
-* Fazer o provisionamento com o Ansible, instalando dependências e bibliotecas, modificando arquivos e executando comandos.
+* Fazer o provisionamento com o Ansible, instalando dependências e bibliotecas, modificando arquivos e executando comandos;
+* Assim, teremos o ambiente preparado e configurado através de código de forma prática, objetiva e simpla. Com gerenciamento dos pacotes e com as aplicações necessárias para o um time de desenvolvimento começar o seu trabalho que será o de desenvolver uma aplicação em ```DJango```. 
+
 
 
 ### O que é  Infrastructure as Code - IaC?
