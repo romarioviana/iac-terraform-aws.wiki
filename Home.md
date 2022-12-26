@@ -394,20 +394,20 @@ Agora abra ``playbook.yml`` em seu editor de texto e veja o seu código
     # tarefa do tipo pip. PIP package-management system written in Python
     pip:
       # Ligar virtualenv
-      virtualenv: /home/ubuntu/tcc/venv
+      virtualenv: /home/ubuntu/projeto-django/venv
       # Instalar os packages Django e Django rest
       name:
         - django
         - djangorestframework
 
   - name: Iniciando Projeto  Django
-    shell: '. /home/ubuntu/tcc/venv/bin/activate; django-admin startproject setup /home/ubuntu/tcc/'
+    shell: '. /home/ubuntu/projeto-django/venv/bin/activate; django-admin startproject setup /home/ubuntu/projeto-django/'
     ignore_errors: yes
 
   - name: Alterando o host do settings do DJango
     # Para alterar uma linha em um arquivo
     lineinfile:
-      path: /home/ubuntu/tcc/setup/settings.py
+      path: /home/ubuntu/projeto-django/setup/settings.py
       # Expressão a ser alterada
       regexp: 'ALLOWED_HOSTS'
       # Novo valor
@@ -432,8 +432,8 @@ Esta é uma configuração completa para fazer o provisionamento da instância c
 * Criando arquivo index: Essa tarefa cria um arquivo ``index.html`` na pasta ``/home/ubuntu`` no servidor
 * Criando servidor http: Essa tarefa cria um ``servidor http`` para poder acessar o arquivo criado anteriormente pela internet.
 * Instalando Python3 e virtualenv: Essa tarefa instala o ``Python3`` e a ``virtalenv``.
-* Ligando Virtualenv e instalando dependências com pip (Django e Django rest): Essa tarefa liga a ``virtualenv`` na pasta ``/home/ubuntu/tcc/venv`` e faz a instalação das dependências ``Django`` e ``Django Rest`` na ``virtualenv``.
-* Iniciando Projeto Django: Essa tarefa ``ativa a virtualenv`` e cria um ``projeto Django`` na pasta ``/home/ubuntu/tcc/`` de teste. Algumas funções específicas de bibliotecas, como a django-admin, não estão presentes nativamente no Ansible, nesses casos podemos utilizar o parâmetro shell: para executar as funções que queremos.
+* Ligando Virtualenv e instalando dependências com pip (Django e Django rest): Essa tarefa liga a ``virtualenv`` na pasta ``/home/ubuntu/projeto-django/venv`` e faz a instalação das dependências ``Django`` e ``Django Rest`` na ``virtualenv``.
+* Iniciando Projeto Django: Essa tarefa ``ativa a virtualenv`` e cria um ``projeto Django`` na pasta ``/home/ubuntu/projeto-django/`` de teste. Algumas funções específicas de bibliotecas, como a django-admin, não estão presentes nativamente no Ansible, nesses casos podemos utilizar o parâmetro shell: para executar as funções que queremos.
 * Alterando o host do settings do Djanjo: Essa tarefa altera o ``host`` para permite o acesso ao Django de qualquer IP, pois por padrão o Django vem com esse bloqueio. 
 
 
@@ -486,28 +486,28 @@ PLAY RECAP *********************************************************************
  
 ### Conferindo o provisionamento na maquina da EC2 
 
-Vamos conferir as instalações na máquina. Para isso, acesse a máquina via SSH (veja instruções na sessão [Configurando Acesso SSH a Máquina AWS]), e execute o comando  ``ls``, nós temos a pasta TCC e o arquivo index.html, já é um bom sinal.
+Vamos conferir as instalações na máquina. Para isso, acesse a máquina via SSH (veja instruções na sessão [Configurando Acesso SSH a Máquina AWS]), e execute o comando  ``ls``, nós temos a pasta projeto-django e o arquivo index.html, já é um bom sinal.
 ```sh
    ~$ ls
-   index.html  tcc
+   index.html  projeto-django
 ```
 
-Vamos ver o que temos aqui dentro da pasta TCC, para isso de o comando ``cd tcc`` e depois o camando ``ls``, temos a nossa virtual env.
+Vamos ver o que temos aqui dentro da pasta projeto-django, para isso de o comando ``cd projeto-django`` e depois o camando ``ls``, temos a nossa virtual env.
 ```sh
-   ~$ cd tcc
-   ~/tcc$ ls
+   ~$ cd projeto-django
+   ~/projeto-django$ ls
 manage.py  setup  venv
 ```
 
 Agora vamos rodar o comando para inicializar a ativar o ambiente virtual do Django
 ```sh
-   ubuntu@ip-172-31-31-135:~/tcc$ . venv/bin/activate
-  (venv) ubuntu@ip-172-31-31-135:~/tcc$
+   ubuntu@ip-172-31-31-135:~/projeto-django$ . venv/bin/activate
+  (venv) ubuntu@ip-172-31-31-135:~/projeto-django$
 ```
 
 Com o ambiente virtual ativado, pode executar o comando para ver os módulos que foram instalados no venv
 ```sh
-   (venv) ubuntu@ip-172-31-31-135:~/tcc$ pip freeze
+   (venv) ubuntu@ip-172-31-31-135:~/projeto-django$ pip freeze
    asgiref==3.6.0
    Django==4.1.4
    djangorestframework==3.14.0
@@ -553,7 +553,7 @@ Agora acesso o endereço http://IP_PUBLICO_MAQUINA_AWS:8000/ para ver a tela de 
 
 
 ### Considerações 
-Durante a inicialização do projeto, feito através do comando django-admin startproject setup /home/ubuntu/tcc/ podemos encontrar um erro, e esse erro é sobre substituir arquivos já existentes. No caso do Django, a substituição não é realizada para se manter a segurança e certificar que os dados do projeto atual não serão perdidos. Isso impede o nosso playbook de continuar a sua execução.
+Durante a inicialização do projeto, feito através do comando django-admin startproject setup /home/ubuntu/projeto-django/ podemos encontrar um erro, e esse erro é sobre substituir arquivos já existentes. No caso do Django, a substituição não é realizada para se manter a segurança e certificar que os dados do projeto atual não serão perdidos. Isso impede o nosso playbook de continuar a sua execução.
 
 Para podermos continuar a execução nesse caso, podemos usar um outro parâmetro, o ignore_errors: yes. Esse parâmetro vai fazer com que o playbook continue independente do comando ter retornado OK, changed ou fail.
 
