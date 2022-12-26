@@ -372,8 +372,8 @@ Agora abra ``playbook.yml`` em seu editor de texto e veja o seu código
   tasks:
   - name: Criando arquivo index
     copy:
+      src: index.html
       dest: /home/ubuntu/index.html
-      content: <h1>Hello wold!</h1></br></br><h2>Feito com ansible!!!</h2></br></br><h2>Muito legal!!!</h2>
 
   - name: Criando servidor http
     shell:  "nohup busybox httpd -f -p 8080 &"
